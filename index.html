@@ -23,7 +23,7 @@
       </div>
 
       <div class="hud-item hud-target">
-        <span class="hud-label" id="target-label">CURRENT SHAPE</span>
+        <span class="hud-label" id="target-label">TARGET</span>
         <div class="target-badge" id="target-badge">
           <div id="target-preview-icon"></div>
           <div class="target-meta">
@@ -38,6 +38,11 @@
         <span id="speed-display" class="hud-value speed-val">1.0x</span>
       </div>
 
+      <div class="hud-item hud-coins">
+        <span class="hud-label">COINS</span>
+        <span id="coins-display" class="hud-value" style="color:#FFD028;">0</span>
+      </div>
+
       <div class="hud-item hud-score">
         <span class="hud-label">SCORE</span>
         <span id="score-display" class="hud-value">0</span>
@@ -46,8 +51,8 @@
 
     <!-- Challenge Objective Banner -->
     <div id="mission-bar">
-      <span id="mission-step" class="step-badge">STEP 1/2</span>
-      <span id="mission-text">Match Roadblock: <strong>SHAPE NAME</strong></span>
+      <span id="mission-step" class="step-badge" style="background:#FF9100">STEP 1/2</span>
+      <span id="mission-text">Match Roadblock: <strong>COLOR NAME</strong></span>
     </div>
 
     <!-- Main Game Canvas Container -->
@@ -68,10 +73,12 @@
             <h3>HOW TO PLAY:</h3>
             <ul>
               <li>🚗 <strong>Steer Left / Right</strong> between the 3 lanes.</li>
-              <li>🚧 <strong>Roadblock 1</strong>: Pick the lane showing your <strong>SHAPE NAME</strong>.</li>
-              <li>🚧 <strong>Roadblock 2</strong>: Pick the lane showing your <strong>COLOR NAME</strong>.</li>
-              <li>✨ <strong>Pass both</strong>: Your shape & color morphs to the next challenge!</li>
-              <li>⚠️ <strong>Dodge</strong> the intermediate hazard blocks between roadblocks!</li>
+              <li>🟠 <strong>Roadblock 1 (ORANGE)</strong>: Drive through your <strong>COLOR NAME</strong>.</li>
+              <li>🔵 <strong>Roadblock 2 (CYAN)</strong>: Drive through your <strong>SHAPE NAME</strong>.</li>
+              <li>✨ <strong>Pass both</strong>: Your shape &amp; color morphs to the next challenge!</li>
+              <li>⚠️ <strong>Dodge</strong> the red hazard blocks between roadblocks!</li>
+              <li>⚡ <strong>Miss a gate?</strong> You retry the same gate until you get it right.</li>
+              <li>🛡️💥🐢❤️ <strong>Collect power-up orbs</strong> for Shield, Score Blast, Slow-Mo &amp; Extra Life!</li>
             </ul>
           </div>
 
@@ -88,6 +95,10 @@
             <div class="stat-box">
               <span class="stat-label">FINAL SCORE</span>
               <span id="final-score" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">COINS</span>
+              <span id="final-coins" class="stat-value">0</span>
             </div>
             <div class="stat-box">
               <span class="stat-label">HIGH SCORE</span>
