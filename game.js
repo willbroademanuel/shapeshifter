@@ -1532,6 +1532,12 @@ class Game {
     if (p.invulnerableTimer > 0 && Math.floor(p.invulnerableTimer * 14) % 2 === 0) return;
 
     ctx.save();
+    
+    // Blinking effect during rocket boost to show invincibility to obstacles
+    if (this.activePowerups.BOOST > 0 && Math.floor(performance.now() / 150) % 2 === 0) {
+      ctx.globalAlpha = 0.35;
+    }
+    
     ctx.translate(p.x, p.y); ctx.rotate(p.tilt);
 
     // SHIELD aura ring
