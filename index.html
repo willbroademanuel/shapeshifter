@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Shape & Color Runner - 3-Lane Game Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-wrapper">
+    <!-- Top HUD Bar -->
+    <header id="game-hud">
+      <div class="hud-item hud-lives">
+        <span class="hud-label">LIVES</span>
+        <div id="lives-container">
+          <span class="heart full" id="life-1">❤️</span>
+          <span class="heart full" id="life-2">❤️</span>
+          <span class="heart full" id="life-3">❤️</span>
+        </div>
+      </div>
+
+      <div class="hud-item hud-target">
+        <span class="hud-label" id="target-label">CURRENT SHAPE</span>
+        <div class="target-badge" id="target-badge">
+          <div id="target-preview-icon"></div>
+          <div class="target-meta">
+            <span id="target-shape-name">TRIANGLE</span>
+            <span id="target-color-name">RED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-item hud-speed">
+        <span class="hud-label">SPEED</span>
+        <span id="speed-display" class="hud-value speed-val">1.0x</span>
+      </div>
+
+      <div class="hud-item hud-score">
+        <span class="hud-label">SCORE</span>
+        <span id="score-display" class="hud-value">0</span>
+      </div>
+    </header>
+
+    <!-- Challenge Objective Banner -->
+    <div id="mission-bar">
+      <span id="mission-step" class="step-badge">STEP 1/2</span>
+      <span id="mission-text">Match Roadblock: <strong>SHAPE NAME</strong></span>
+    </div>
+
+    <!-- Main Game Canvas Container -->
+    <div id="canvas-container">
+      <canvas id="gameCanvas" width="450" height="700"></canvas>
+
+      <!-- Hit / Flash Feedback Overlay -->
+      <div id="screen-flash"></div>
+
+      <!-- Start Screen Overlay -->
+      <div id="start-overlay" class="modal-overlay active">
+        <div class="modal-content">
+          <div class="logo-icon">▲</div>
+          <h1 class="game-title">SHAPE RUNNER</h1>
+          <p class="game-subtitle">3-Lane Shape & Color Match</p>
+          
+          <div class="instructions-card">
+            <h3>HOW TO PLAY:</h3>
+            <ul>
+              <li>🚗 <strong>Steer Left / Right</strong> between the 3 lanes.</li>
+              <li>🚧 <strong>Roadblock 1</strong>: Pick the lane showing your <strong>SHAPE NAME</strong>.</li>
+              <li>🚧 <strong>Roadblock 2</strong>: Pick the lane showing your <strong>COLOR NAME</strong>.</li>
+              <li>✨ <strong>Pass both</strong>: Your shape & color morphs to the next challenge!</li>
+              <li>⚠️ <strong>Dodge</strong> the intermediate hazard blocks between roadblocks!</li>
+            </ul>
+          </div>
+
+          <button id="start-btn" class="action-btn glow-btn">START GAME</button>
+          <div class="controls-hint">Controls: <strong>A / D</strong> or <strong>← / →</strong> Arrow Keys</div>
+        </div>
+      </div>
+
+      <!-- Game Over Screen Overlay -->
+      <div id="gameover-overlay" class="modal-overlay">
+        <div class="modal-content">
+          <h2 class="gameover-title">GAME OVER</h2>
+          <div class="gameover-stats">
+            <div class="stat-box">
+              <span class="stat-label">FINAL SCORE</span>
+              <span id="final-score" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">HIGH SCORE</span>
+              <span id="high-score" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">MATCHES</span>
+              <span id="matches-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">TIME</span>
+              <span id="time-survived" class="stat-value">0s</span>
+            </div>
+          </div>
+          <button id="restart-btn" class="action-btn glow-btn">PLAY AGAIN</button>
+          <div class="controls-hint">Press <strong>SPACEBAR</strong> or tap above to restart</div>
+        </div>
+      </div>
+
+      <!-- Level Up / Morph Floating Banner -->
+      <div id="morph-banner" class="morph-banner">
+        <div class="morph-title">✨ MORPH! ✨</div>
+        <div id="morph-desc">NEW SHAPE: BLUE CIRCLE</div>
+      </div>
+    </div>
+
+    <!-- On-screen Controls (for touch/mobile/mouse) -->
+    <div id="touch-controls">
+      <button id="btn-left" class="touch-btn" aria-label="Steer Left">
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+        <span>LEFT</span>
+      </button>
+
+      <div class="touch-lane-hint">TAP LANES OR USE BUTTONS</div>
+
+      <button id="btn-right" class="touch-btn" aria-label="Steer Right">
+        <span>RIGHT</span>
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          <path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
