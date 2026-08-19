@@ -14,7 +14,7 @@
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const SHAPES    = ['TRIANGLE', 'CIRCLE', 'SQUARE', 'STAR', 'DIAMOND', 'HEXAGON', 'PENTAGON', 'CROSS', 'HEART'];
+const SHAPES    = ['TRIANGLE', 'CIRCLE', 'SQUARE', 'STAR', 'DIAMOND', 'HEXAGON', 'PENTAGON', 'CROSS', 'HEART', 'PARALLELOGRAM', 'OVAL'];
 
 const COLOR_PALETTE = {
   RED:    '#FF3355',
@@ -1313,7 +1313,7 @@ class Game {
         ctx.fillText(isColor ? 'COLOR' : 'SHAPE', lx + lw / 2, rb.y + 16);
       });
 
-      // "▼ DECIDE ▼" indicator arrow above gate when in slow-mo zone
+      // "▼ MATCH ▼" indicator arrow above gate when in slow-mo zone
       if (proximity > 0.15 && !rb.checked) {
         const pulse   = 0.65 + 0.35 * Math.sin(performance.now() / 140);
         const alpha   = proximity * pulse;
@@ -1326,7 +1326,7 @@ class Game {
         ctx.textBaseline = 'middle';
         ctx.shadowColor = gateColor;
         ctx.shadowBlur  = 10;
-        ctx.fillText('▼  DECIDE  ▼', this.canvas.width / 2, arrowY);
+        ctx.fillText('▼  MATCH  ▼', this.canvas.width / 2, arrowY);
         ctx.restore();
       }
 
@@ -1616,10 +1616,25 @@ class Game {
         ctx.closePath(); break;
       }
       case 'HEART': {
-        ctx.moveTo(0, r * 0.4);
-        ctx.bezierCurveTo(-r * 1.1, -r * 0.4, -r * 1.1, -r * 1.2, 0, -r * 0.6);
-        ctx.bezierCurveTo(r * 1.1, -r * 1.2, r * 1.1, -r * 0.4, 0, r * 0.4);
+        const top = -r * 0.8;
+        ctx.moveTo(0, r * 0.7);
+        ctx.bezierCurveTo(-r * 1.5, -r * 0.2, -r * 1.1, top - r * 0.5, 0, top);
+        ctx.bezierCurveTo(r * 1.1, top - r * 0.5, r * 1.5, -r * 0.2, 0, r * 0.7);
         ctx.closePath(); break;
+      }
+      case 'PARALLELOGRAM': {
+        const w = r * 1.1;
+        const h = r * 0.7;
+        const skew = r * 0.4;
+        ctx.moveTo(-w + skew, -h);
+        ctx.lineTo(w + skew, -h);
+        ctx.lineTo(w - skew, h);
+        ctx.lineTo(-w - skew, h);
+        ctx.closePath(); break;
+      }
+      case 'OVAL': {
+        ctx.ellipse(0, 0, r * 1.3, r * 0.8, 0, 0, Math.PI * 2);
+        break;
       }
       default: ctx.arc(0, 0, r, 0, Math.PI * 2);
     }
