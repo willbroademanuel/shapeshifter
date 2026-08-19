@@ -14,7 +14,7 @@
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const SHAPES    = ['TRIANGLE', 'CIRCLE', 'SQUARE', 'STAR', 'DIAMOND', 'HEXAGON'];
+const SHAPES    = ['TRIANGLE', 'CIRCLE', 'SQUARE', 'STAR', 'DIAMOND', 'HEXAGON', 'PENTAGON', 'CROSS', 'HEART'];
 
 const COLOR_PALETTE = {
   RED:    '#FF3355',
@@ -356,15 +356,6 @@ class Game {
 
     document.getElementById('start-btn').addEventListener('click', () => { sounds.init(); this.startGame(); });
     document.getElementById('restart-btn').addEventListener('click', () => { sounds.init(); this.restartGame(); });
-
-    document.getElementById('btn-left').addEventListener('click', e => {
-      e.stopPropagation(); sounds.init();
-      if (this.state === 'PLAYING') this.steer(-1);
-    });
-    document.getElementById('btn-right').addEventListener('click', e => {
-      e.stopPropagation(); sounds.init();
-      if (this.state === 'PLAYING') this.steer(1);
-    });
 
     this.canvas.addEventListener('pointerdown', e => {
       sounds.init();
@@ -1006,8 +997,8 @@ class Game {
       const rb = this.roadblocks[i];
       rb.y += this.speed * dt;
 
-      // Evaluation zone
-      if (!rb.checked && (rb.y + rb.height >= this.player.y - 10) && (rb.y <= this.player.y + 20)) {
+      // Evaluation zone (Tunneling fix: just check if bottom edge has passed the player)
+      if (!rb.checked && (rb.y + rb.height >= this.player.y - 20)) {
         rb.checked = true;
         this.burstToNormal = true; // burst speed back
         this.evaluateRoadblock(rb);
@@ -1566,10 +1557,6 @@ class Game {
     ctx.lineWidth   = 3;
     this.renderShapeGeometry(ctx, p.shape, p.radius);
 
-    // Inner highlight
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    this.renderShapeGeometry(ctx, p.shape, p.radius * 0.45);
-
     ctx.restore();
   }
 
@@ -1608,6 +1595,30 @@ class Game {
           if (i === 0) ctx.moveTo(Math.cos(a)*hr, Math.sin(a)*hr);
           else         ctx.lineTo(Math.cos(a)*hr, Math.sin(a)*hr);
         }
+        ctx.closePath(); break;
+      }
+      case 'PENTAGON': {
+        const hr = r * 1.05;
+        for (let i = 0; i < 5; i++) {
+          const a = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+          if (i === 0) ctx.moveTo(Math.cos(a)*hr, Math.sin(a)*hr);
+          else         ctx.lineTo(Math.cos(a)*hr, Math.sin(a)*hr);
+        }
+        ctx.closePath(); break;
+      }
+      case 'CROSS': {
+        const w = r * 0.45;
+        const h = r * 1.1;
+        ctx.moveTo(-w, -h); ctx.lineTo(w, -h); ctx.lineTo(w, -w);
+        ctx.lineTo(h, -w); ctx.lineTo(h, w); ctx.lineTo(w, w);
+        ctx.lineTo(w, h); ctx.lineTo(-w, h); ctx.lineTo(-w, w);
+        ctx.lineTo(-h, w); ctx.lineTo(-h, -w); ctx.lineTo(-w, -w);
+        ctx.closePath(); break;
+      }
+      case 'HEART': {
+        ctx.moveTo(0, r * 0.4);
+        ctx.bezierCurveTo(-r * 1.1, -r * 0.4, -r * 1.1, -r * 1.2, 0, -r * 0.6);
+        ctx.bezierCurveTo(r * 1.1, -r * 1.2, r * 1.1, -r * 0.4, 0, r * 0.4);
         ctx.closePath(); break;
       }
       default: ctx.arc(0, 0, r, 0, Math.PI * 2);

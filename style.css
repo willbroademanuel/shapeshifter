@@ -285,7 +285,7 @@ body {
   transform: translate(-50%, -50%) scale(0.5);
   background: linear-gradient(135deg, rgba(0, 229, 255, 0.95), rgba(255, 42, 141, 0.95));
   color: #fff;
-  padding: 14px 24px;
+  padding: 8px 16px;
   border-radius: 14px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 229, 255, 0.6);
   text-align: center;
@@ -298,13 +298,6 @@ body {
 .morph-banner.show {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
-}
-
-.morph-title {
-  font-size: 1.2rem;
-  font-weight: 900;
-  letter-spacing: 1px;
-  margin-bottom: 4px;
 }
 
 #morph-desc {
@@ -471,57 +464,6 @@ body {
   font-size: 1.2rem;
   font-weight: 800;
   color: #fff;
-}
-
-/* ================= Bottom Touch Controls ================= */
-#touch-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 16px;
-  background: #141724;
-  border-top: 2px solid var(--panel-border);
-  gap: 10px;
-  z-index: 10;
-}
-
-.touch-btn {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: #232a40;
-  color: #fff;
-  border: 1px solid #364163;
-  padding: 12px 10px;
-  border-radius: 10px;
-  font-weight: 800;
-  font-size: 0.85rem;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background 0.1s, transform 0.1s;
-}
-
-.touch-btn:active {
-  background: #00e5ff;
-  color: #000;
-  transform: scale(0.96);
-}
-
-.touch-lane-hint {
-  font-size: 0.6rem;
-  font-weight: 700;
-  color: #5d6b91;
-  text-align: center;
-  max-width: 80px;
-  line-height: 1.2;
-}
-
-@media (max-height: 650px) {
-  .touch-btn {
-    padding: 8px;
-  }
 }
 
 /* ================= Power-up Orb Label ================= */
