@@ -38,7 +38,7 @@ const POWERUP_DEFS = {
   BLAST:  { icon: '💥', color: '#FFD028', label: '3× SCORE!', duration: 8 },
   LIFE:   { icon: '❤️', color: '#FF3366', label: '+1 LIFE!',  duration: 0 },
   MAGNET: { icon: '🧲', color: '#E91E63', label: 'MAGNET!',   duration: 8 },
-  BOOST:  { icon: '🚀', color: '#D500F9', label: 'BOOST!',    duration: 5 }
+  BOOST:  { icon: '🚀', color: '#D500F9', label: 'BOOST!',    duration: 15 }
 };
 const POWERUP_KEYS = Object.keys(POWERUP_DEFS);
 // Weighted spawn distribution (indices map to POWERUP_KEYS)
