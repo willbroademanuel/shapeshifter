@@ -417,8 +417,19 @@ class Game {
   pickNewTargetShape(showBanner = true) {
     const prev = this.player;
 
-    let newShape = prev.shape;
-    while (newShape === prev.shape) newShape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+    // Bag randomizer for shapes: ensures all shapes are played before repeating
+    if (!this.shapeBag || this.shapeBag.length === 0) {
+      this.shapeBag = [...SHAPES];
+      for (let i = this.shapeBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [this.shapeBag[i], this.shapeBag[j]] = [this.shapeBag[j], this.shapeBag[i]];
+      }
+      // Prevent immediate repeat when refilling the bag
+      if (this.shapeBag[this.shapeBag.length - 1] === prev.shape && this.shapeBag.length > 1) {
+        [this.shapeBag[0], this.shapeBag[this.shapeBag.length - 1]] = [this.shapeBag[this.shapeBag.length - 1], this.shapeBag[0]];
+      }
+    }
+    const newShape = this.shapeBag.pop();
 
     let newColor = prev.colorName;
     while (newColor === prev.colorName) newColor = COLOR_KEYS[Math.floor(Math.random() * COLOR_KEYS.length)];
