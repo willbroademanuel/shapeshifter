@@ -17,12 +17,12 @@
 const SHAPES    = ['TRIANGLE', 'CIRCLE', 'SQUARE', 'STAR', 'DIAMOND', 'HEXAGON', 'PENTAGON', 'CROSS', 'HEART', 'PARALLELOGRAM', 'OVAL'];
 
 const COLOR_PALETTE = {
-  RED:    '#FF3355',
-  BLUE:   '#2979FF',
+  RED:    '#FF0000',
+  BLUE:   '#0000FF',
   GREEN:  '#00E676',
   YELLOW: '#FFEA00',
   PURPLE: '#D500F9',
-  ORANGE: '#FF9100',
+  ORANGE: '#FF6600',
   CYAN:   '#00E5FF',
   PINK:   '#FF4081'
 };
@@ -225,7 +225,6 @@ class Game {
     this.missionStep         = document.getElementById('mission-step');
     this.missionText         = document.getElementById('mission-text');
     this.targetShapeName     = document.getElementById('target-shape-name');
-    this.targetColorName     = document.getElementById('target-color-name');
     this.targetPreviewIcon   = document.getElementById('target-preview-icon');
     this.livesElements       = [
       document.getElementById('life-1'),
@@ -447,14 +446,17 @@ class Game {
   }
 
   triggerMorphBanner(shape, color) {
-    this.morphDesc.textContent = `NEW TARGET: ${color} ${shape}`;
+    const tShape = shape.charAt(0).toUpperCase() + shape.slice(1).toLowerCase();
+    const tColor = color.charAt(0).toUpperCase() + color.slice(1).toLowerCase();
+    this.morphDesc.textContent = `NEW TARGET: ${tColor} ${tShape}`;
     this.morphBanner.classList.add('show');
     setTimeout(() => this.morphBanner.classList.remove('show'), 1800);
   }
 
   updateTargetPreview() {
-    this.targetShapeName.textContent    = this.player.shape;
-    this.targetColorName.textContent    = this.player.colorName;
+    const tShape = this.player.shape.charAt(0).toUpperCase() + this.player.shape.slice(1).toLowerCase();
+    const tColor = this.player.colorName.charAt(0).toUpperCase() + this.player.colorName.slice(1).toLowerCase();
+    this.targetShapeName.textContent    = `${tColor} ${tShape}`;
     this.targetShapeName.style.color    = this.player.colorHex;
     this.targetPreviewIcon.innerHTML    = this._shapeSVG(this.player.shape, this.player.colorHex);
     this.updateHUD();
@@ -490,13 +492,15 @@ class Game {
     if (this.challengePhase === 0) {
       this.missionStep.textContent      = 'STEP 1/2';
       this.missionStep.style.background = '#FF9100';
+      const tColor = this.player.colorName.charAt(0).toUpperCase() + this.player.colorName.slice(1).toLowerCase();
       this.missionText.innerHTML        =
-        `Match Roadblock: <strong>${this.player.colorName}</strong> [Color]`;
+        `Match Roadblock: <strong>${tColor}</strong> [Color]`;
     } else {
       this.missionStep.textContent      = 'STEP 2/2';
       this.missionStep.style.background = '#00E5FF';
+      const tShape = this.player.shape.charAt(0).toUpperCase() + this.player.shape.slice(1).toLowerCase();
       this.missionText.innerHTML        =
-        `Match Roadblock: <strong>${this.player.shape}</strong> [Shape]`;
+        `Match Roadblock: <strong>${tShape}</strong> [Shape]`;
     }
   }
 
